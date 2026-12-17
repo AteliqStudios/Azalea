@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Azalea 🌸</title>
+<meta name="claude:search" content="A cute pink flower-themed send-off page for Azalea. Tap a blossom to open it, read a proud letter, flip little cards and tick off a don’t-forget packing list, with falling petals.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Caveat:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f5;--card:#fffdfb;--ink:#5a2a3f;--soft:#9a6478;--pink:#e8618c;--blush:#ffd3df;--sage:#8fae8b;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241019;--card:#361a27;--ink:#ffe4ec;--soft:#d6a5b6;--blush:#5c2b40;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#241019;--card:#361a27;--ink:#ffe4ec;--soft:#d6a5b6;--blush:#5c2b40;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 Nunito,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Fraunces,serif;line-height:1.15}
+h2{font-size:2rem;text-align:center;margin-bottom:24px}
+section{max-width:620px;margin:auto;padding:56px 20px;text-align:center}
+.hand{font-family:Caveat,cursive;font-size:1.5rem;color:var(--pink)}
+#gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px;transition:opacity .8s,transform .8s}
+#gate.open{opacity:0;transform:scale(1.3);pointer-events:none;visibility:hidden;transition:.8s}
+button{font:inherit;cursor:pointer;color:inherit}
+#bloom{font-size:7rem;background:none;border:0;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg) scale(1.08)}}
+h1{font-size:clamp(3rem,15vw,5.5rem);font-style:italic;color:var(--pink)}
+.card{background:var(--card);border-radius:24px;padding:28px 22px;box-shadow:0 18px 40px #b0406022;border:2px solid var(--blush)}
+#letter{text-align:left;transition:transform .2s}
+#letter p{margin-bottom:14px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.flip{height:170px;perspective:800px;background:none;border:0}
+.in{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.face b{font-size:2.4rem}
+.back{transform:rotateY(180deg);background:var(--blush)}
+.bar{height:14px;background:var(--blush);border-radius:20px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--pink));transition:width .5s}
+ul{list-style:none;text-align:left;margin:14px 0}
+h3{font-family:Caveat,cursive;font-size:1.6rem;color:var(--pink);margin-top:14px;text-align:left}
+li label{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed var(--blush);cursor:pointer}
+input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;border:2px solid var(--pink);border-radius:9px;display:grid;place-items:center}
+input:checked{background:var(--pink)}
+input:checked::after{content:"✿";color:#fff;animation:pop .4s}
+input:checked+span{text-decoration:line-through;opacity:.55}
+@keyframes pop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.6)}}
+.add{display:flex;gap:8px}
+.add input{flex:1;min-width:0;padding:10px 16px;border-radius:30px;border:2px solid var(--blush);background:var(--bg);color:var(--ink);font:inherit}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:30px;padding:10px 22px;font-weight:700}
+.petal{position:fixed;top:-40px;pointer-events:none;z-index:30;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(400deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
+#wrap{position:relative;perspective:900px}
+#letter{clip-path:inset(0 0 calc(100% - 220px) 0 round 24px);filter:blur(7px);transition:clip-path 1.4s,filter 1s .4s}
+#wrap{max-height:240px;transition:max-height 1.4s}
+#wrap.untied{max-height:1400px}
+.untied #letter{clip-path:inset(0 0 0 0 round 24px);filter:none;animation:unfold 1.2s}
+@keyframes unfold{from{transform:rotateX(-35deg)}}
+#ribbon{position:absolute;top:0;left:0;width:100%;height:220px;background:none;border:0}
+#ribbon i{position:absolute;background:var(--pink);transition:transform .9s,opacity .9s}
+#ribbon i:first-child{left:0;right:0;top:96px;height:28px}
+#ribbon i:nth-child(2){top:0;bottom:0;left:calc(50% - 14px);width:28px}
+#ribbon b{position:relative;display:block;font-size:5rem;animation:bob 2s ease-in-out infinite;transition:opacity .6s}
+.untied #ribbon{pointer-events:none}
+.untied #ribbon i:first-child{transform:translateX(120%);opacity:0}
+.untied #ribbon i:nth-child(2){transform:translateY(120%);opacity:0}
+.untied #ribbon b{opacity:0}
+</style>
+</head>
+<body>
+<div id="gate">
+  <h1>Azalea</h1>
+  <button id="bloom" aria-label="Open Azalea’s page">🌸</button>
+  <p>tap the flower</p>
+</div>
+
+<section>
+  <h1>Azalea</h1>
+</section>
+
+<section>
+  <div id="wrap">
+    <div class="card" id="letter" inert>
+      <p class="hand">Hey Azalea,</p>
+      <p>I’m sure you know by now that I am not really one for long paragraphs, but I wanted to type this out for a while now.</p>
+      <p>I know we don’t know each other for long, but I want you to know that I think that you are an incredible person and I am so proud of you, and you’re absolutely going to kill it there.</p>
+      <p>Although I am going to miss you quite a bit, but the good thing is now I don’t need to waste any of my money on physios, as I have you.</p>
+      <p class="hand">Yours,<br>Abdullah 🤍</p>
+    </div>
+    <button id="ribbon" aria-label="Untie the ribbon to read the letter"><i></i><i></i><b>🎀</b></button>
+  </div>
+</section>
+
+<section>
+  <h2>Don’t forget, Azalea!</h2>
+  <div class="card">
+    <div class="bar"><div id="fill"></div></div>
+    <p class="hand" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+    <div class="add"><input id="new" placeholder="add your own…" aria-label="New item"><button class="btn" id="addBtn">Add</button></div>
+  </div>
+</section>
+
+<section>
+  <button class="btn" id="hug">🌸 🌷 🌸</button>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+function petals(n){for(let i=0;i<n;i++){const p=document.createElement('span');p.className='petal';p.textContent=['🌸','🌷','💗','✿'][i%4];p.style.cssText=`left:${Math.random()*95}%;color:#e8618c;font-size:${14+Math.random()*16}px;animation-duration:${4+Math.random()*4}s;animation-delay:${Math.random()*2}s`;document.body.append(p);p.onanimationend=()=>p.remove()}}
+$('bloom').onclick=()=>{$('gate').classList.add('open');petals(40)};
+$('hug').onclick=()=>petals(70);
+setInterval(()=>{if(!document.hidden)petals(1)},900);
+
+$('ribbon').onclick=()=>{$('wrap').classList.add('untied');$('letter').inert=false;$('ribbon').disabled=true;petals(30)};
+
+const groups={'Work things 🩺':['Uniform / scrubs','Comfy closed shoes','Name badge and student or staff ID','Important documents and registration papers','Notebook, pens and physio notes','Watch with a second hand'],'Girl essentials 🎀':['Phone charger and power bank','Toiletries and skincare','Hair ties (more than you think)','Water bottle','Snacks for long shifts','Something that feels like home'],'Very important 💌':['Eat proper meals','Get some sleep','Text Abdullah when you arrive safely']};
+let saved={done:[],own:[]};
+try{saved=JSON.parse(localStorage.getItem('azalea'))||saved}catch(e){}
+const save=()=>{try{localStorage.setItem('azalea',JSON.stringify(saved))}catch(e){}};
+function update(){const all=document.querySelectorAll('#list input'),d=document.querySelectorAll('#list input:checked').length;$('fill').style.width=d/all.length*100+'%';$('count').textContent=d===all.length?'All packed 🌸':`${d} of ${all.length} done`;return d===all.length}
+function item(ul,text){const li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');c.type='checkbox';c.checked=saved.done.includes(text);s.textContent=text;l.append(c,s);li.append(l);ul.append(li);
+  c.onchange=()=>{saved.done=saved.done.filter(x=>x!==text);if(c.checked)saved.done.push(text);save();if(update())petals(80);else if(c.checked)petals(5)}}
+function group(title){const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=title;$('list').append(h,u);return u}
+for(const t in groups){const u=group(t);groups[t].forEach(x=>item(u,x))}
+const mine=group('Azalea’s extras ✨');saved.own.forEach(x=>item(mine,x));update();
+function add(){const v=$('new').value.trim();if(!v||[...document.querySelectorAll('#list span')].some(s=>s.textContent===v))return;saved.own.push(v);save();item(mine,v);$('new').value='';update()}
+$('addBtn').onclick=add;$('new').onkeydown=e=>{if(e.key==='Enter')add()};
+</script>
+</body>
+</html>
